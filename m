@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628932;
-	b=0wXgQeA6sTMkg13+9xEr48Wz82na+OkBC45mglFfc+v63lznqa5j0xcxIXkSu7X/tA34
-	 W4EaofJINF+3rZRlwsyOnIBoPprNQUWbDNIXebjN+HRDGOK8ZKeoWlZc9+oa1t4U5bivs
-	 9oQGv73N/uTfVEZOZCbajr8kUcNljQvzRMdwnFZl0SKHNC63LwUGlnInyehELmzJEPicv
-	 GOwA0IHGIK0InFVH6gxrU5hJ9jMMRmCFtniyO+x/TB5XxwacM+EKghZe43j5HWVXHaAxY
-	 IC+XD51fm3quHcIflKPPu9NZLlQiyZbVvLnLSRFejNsFgnBo7AeKvUNRRsid7VQb/rQ==
+	t=1796658023;
+	b=O3KYiKfsdeGisHLLwtENsv2PG6Jz5li44J5eIxAs2wH3crisLuY7AROKHxnxAbDwaDG9
+	 5An34t27X8BQWW9JY0kMyYbctVdS7cs6C8H3tZ86eixJDAAsGWks+hYG1JG18d/K5gsn3
+	 we0o+hlJfRtLs7IkuZMSE4C/wZR5FoFdkwPBWV39GPl8095vu73LbIyU8THdIItHuv0Yx
+	 1kA5VO6doz9HZjEuEGYp+LI5hNB7JWZPo3ApeSuYqLxkzSKsbY9w38sbCPN48knjYk5HV
+	 lpDgcnFoLZvLUPVbeWIt0zigDXsbvwg0B9XdNNnZmhkC678uEAJm3kudAI760S4Pvcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628932;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:
-	 X-Spamd-Result:X-Spam-Score;
-	bh=OgZbBQDU8kM/nPxgi17UwMquCaMUuTLjZjqa8O+T+cM=;
-	b=yISgo2WToz5Wbnkodr7jjd423iEBBONfuB95MB2wYpkKAFEPw20mMQDNvattcbuj42Bh
-	 WxWXhEaQlUht11k4NHjqJuY5vUa7XRw95WNW3rLwxd5JWKfd0WbgCnQAeA/jHaLEpLYlv
-	 /ltzOFCsnUyteyG2sVjwuRXPZrgS4mcDjZfcKlL0cEne+uVlHTsmARt402KBL0rxpuxnI
-	 bn/7cC/8q39Jl3KQ9VlzpxLsPTOro7hn0OsPZ3Iy3cxUoJ27or8IwOSW8kWJLqXnXbec6
-	 pYZEvucpnHpZcpedQMDW3QrpHiqjprKIYbXiPcFEiLYaB2g5QOCFWChs741dL8dJmQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658023;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
+	b=f0eiUGiN+TQsY5JWEdisalc44WRLmMchS2WM2kuR7HtTnutNGyYGecPzVy7T1oeUrrgP
+	 ies0KvFh6zwOAB+AmeQ9D7sg87qhwBoD/EMzM2eaFHI7T7oxlhaTWOvVyG50rprsx6Esh
+	 X9fIgKreXvmLClu3TCRiY1mXKvbwxLcCJ/sOCqTocaRlRh3Uo3EZJ7NOzwJvCtD460Q2y
+	 O05nag1mNlCI1oReQrJC3uDshnFU1/RklbRNl8Di/zfCM+Cmjf77EE92wRt/Wt5wKJJCE
+	 rajyTwZIPh3dMOlbObhJHZstIDt1NKkokdSv068Ceiat07wriKaEX6gbH3w3YBzVMBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HrmI5tdK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HNy0kJHh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="K/Df6F94";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oZ1qq+9b;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=uY7d6CcB;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB63A606A31F;
-	Mon,  7 Dec 2026 07:35:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB63A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B11606A31D
+	for <linux-btrace@vger.kernel.org>; Mon,  7 Dec 2026 15:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=HrmI5tdK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HNy0kJHh;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=K/Df6F94;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=oZ1qq+9b
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 0B8395FE88;
-	Mon,  7 Dec 2026 07:35:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796628930; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OgZbBQDU8kM/nPxgi17UwMquCaMUuTLjZjqa8O+T+cM=;
-	b=HrmI5tdKQhuz0kNI105N3+nTONrqL0njsiPVAwPjnxt/c6heNp2vp12I40sy7NLx00v8Xk
-	xX/0fBbEVS1Z7NxM/DRHNybS/Ns63f4o6mdg5/v5aU2RZh9y7/KDf5PbgW/QBfKVKhQaU6
-	0fpRqGn3Cs3Q7j9jPjD5I6pTdl+hIW0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796628930;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OgZbBQDU8kM/nPxgi17UwMquCaMUuTLjZjqa8O+T+cM=;
-	b=HNy0kJHhnkplnf0mnhrNr/0muhelKJwTgJoRoVp3TPxAH1skRRc7T6kU+8bf3tJH4fRc3H
-	Zn6195aa12ZlnnBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796628929; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OgZbBQDU8kM/nPxgi17UwMquCaMUuTLjZjqa8O+T+cM=;
-	b=K/Df6F94nToQ5odddoRd0sRYnFVzOCqh2mitoUrUruSvgKPsMVEmk/0PH/LNJWMXYtH9JJ
-	9p6BsKGhsaE+G9uEJlpKXIwrpilpKznmrbHudif7496ZdcjUHcsz36wDDW5YUKOG+5ZmQ+
-	uDxX4vrm8ClzIlzcp2VkzETNMwSz7NE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796628929;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OgZbBQDU8kM/nPxgi17UwMquCaMUuTLjZjqa8O+T+cM=;
-	b=oZ1qq+9bYMktWpT/aGIRu8xEvZYZlxRU7vQiq5Ob3c6PhXRfbOSvih+oTtXTI9dP/r+3Vx
-	+PQTrB9B+v09mtBw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 97512134C6;
-	Mon,  7 Dec 2026 07:35:28 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 3niqG8BhFmvWNwAAD6G6ig
-	(envelope-from <hare@suse.de>); Mon, 07 Dec 2026 07:35:28 +0000
-Message-ID: <aeb75c00-3a7f-4c57-8133-21db7d4b3524@suse.de>
-Date: Mon, 7 Dec 2026 08:35:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=uY7d6CcB
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so7220755eec.0
+        for <linux-btrace@vger.kernel.org>; Mon, 07 Dec 2026 07:40:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796658023; x=1797262823; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
+        b=uY7d6CcBzjMaALooEAHbB0PJfAEkTwvcSRti9LnRiAJg++ayqhFTxaGuDSu4bE43wO
+         mPwviI7Ym21rWKkeYRemEgI/soVU/c1mDMpCZZHWe9bQVfg/awANdErOcRcDBrStJmeF
+         KsWvWHQGW9zd9LBVZ21S7iN7v6FaR9DdOgPj8Ek28KhmrHdLuPZKl9FKfP430FeyExEg
+         s9dGacMjcQOURj3u4PIdU1t+bjsk4LKyytoXr5lIXGDtDeOJ6BIbsfFVWc7vSQHzrbJL
+         afIzPD6ovE9L4O/Hlh7NCJFQK0Q8urX5FzG7tw84PlqS1XxY9U/xlIUQMFQn7Xwc+vgY
+         /Ebg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796658023; x=1797262823;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
+        b=veR3BaN2BgNYyzYBcz9GmnQNDxcnGtiEzCqsotbWIePFTIkOtLNm5At3BFTXA3yBQ/
+         jRjT4RTsQMlZ7MViqitzfyzeT6Xf1smC1yhCKRNcEQHDx7+GQjd0adUap7LbcdPYplwG
+         /rs0CbUgo8VccXmrznmzrsJYgmusp/F6Vdk6tuUqdqfAMUrF8F/XJ/tMRKyexBhzQuAY
+         LPtjz1/lr+68AQvlzwFXrFC7GmIWHE+rYoIFSZoYyRDL9EP431pFFL0Vyfd7mVntZtN7
+         opbGi+e89Vk2lNEWl1o4RqRcDF2KZ2T8RkLO3s/Il7WHRilspeCqkGq0D1E+WMQYm92I
+         SjPQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfi2sJIMrkgBqzVh6uYmgggF2QEOr6X2fWzQgKfXfLFc7/+MA7Jjv5ysB7ZR84D6ywqEr2aGnDAfosUeM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfSPIDUn2o5ECqRTPoowxj91T+xgZiRJafCTJvzV78uTPasbP6
+	g7XbUrUNrBIhpHUVf09PJo03qmAjYIjitS82a8ArK/X8PLeozluYUTzrFsH5njxdX5s=
+X-Gm-Gg: AZFdTZdva9b0cIf3m30BJiKZwanPu8bG69g4Hmvr3IstYnbuXgqSMDUA3JwH72pBJWX
+	iLTTEa7eAHSvd/V/bvD7BU3r9CZtLZ37LK8L7e7kU8Pk0HpqHnCIkw0MHfjtcEfQHPB0nV2dbYw
+	1vX/Zg86bEVIdYFZ8WqhKIxZYwviN1DC4zI+Cr9VsILYOsJO5D1WeReOlmxQxnTDO+PVAiA/fZp
+	2HVLaezZ+zr8mJYtIy3flw4+ae90fD757cVMEx8xeeq5HR8FOUYGl47R1tUu4vey/4x5nW57TOl
+	4FT+VSbcUQjjwuFkR2245TjVno7kDEOGK9+4ELTSwvbAzR7DCdipPMzrBHeG3Zzs7FarbEFKs9L
+	SN+8pJWErtndXWcFA74yxwU4KHebaEm3gy7lzBdV2gnChvrXgJyUXRlSqKPhCXUfu5Y+kFD1cFp
+	wG0XzdxPjROa1PlI9uBFY00f6a4nATs5ULkDg4zSjHd0mpVOb0Kjr9obd6IpzYF84r3+Zc8FFsD
+	FlCyV5T81I5Cku9zC2Y/fEnJG/qNXDXbe6ZftCiyByqfyHBqC/eWTg4A03BV7eOsmpPA4g+/D5p
+	nRcfGwW0OEfxu4QO/tGdJcOKk3YxRtFEBIKQyM0rIkCIAcBKAYyLcE3S2bx2rtU4cR1+X8yt76e
+	fAgNzAcAGLJ35G0eQV8IBiy6Mk8C+I42Al1/9z3WYNio6e1OE
+X-Received: by 2002:a05:693c:8858:b0:386:8d2:929b with SMTP id 5a478bee46e88-387521b6515mr11009005eec.23.1796658022400;
+        Mon, 07 Dec 2026 07:40:22 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43188216eec.12.2026.12.07.07.40.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 07:40:21 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Cc: linux-block@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>, 
+ Niklas Cassel <cassel@kernel.org>, 
+ Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
+ Chaitanya Kulkarni <chaitanyak@nvidia.com>, Christoph Hellwig <hch@lst.de>, 
+ linux-btrace@vger.kernel.org, Hannes Reinecke <hare@suse.de>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
+References: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
+Subject: Re: [PATCH v2 0/5] blktrace: add support for tracing I/O
+ priorities
+Message-Id: <179665802072.95235.989728072606730003.b4-ty@b4>
+Date: Mon, 07 Dec 2026 08:40:20 -0700
 X-Mailing-List: linux-btrace@vger.kernel.org
 List-Id: <linux-btrace.vger.kernel.org>
 List-Post: <mailto:linux-btrace@vger.kernel.org>
@@ -106,69 +103,39 @@ List-Unsubscribe: <mailto:linux-btrace+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-btrace+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] block: add ioprio to the bio based tracepoints
-To: Johannes Thumshirn <johannes.thumshirn@wdc.com>,
- "axboe@kernel.dk" <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>,
- Niklas Cassel <cassel@kernel.org>,
- Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Chaitanya Kulkarni <chaitanyak@nvidia.com>, Christoph Hellwig <hch@lst.de>,
- linux-btrace@vger.kernel.org, "Martin K. Petersen"
- <martin.petersen@oracle.com>, Chaitanya Kulkarni <kch@nvidia.com>
-References: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
- <20261203092748.1960101-6-johannes.thumshirn@wdc.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261203092748.1960101-6-johannes.thumshirn@wdc.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.998];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_EQ_ADDR_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email,wdc.com:email,nvidia.com:email]
-X-Spam-Score: -13.29
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On 12/3/26 10:27 AM, Johannes Thumshirn wrote:
-> The request based block tracepoints already report the I/O priority
-> since commit aa6ff4eb7c10 ("block: Add ioprio to block_rq tracepoint").
-> Add it to block_bio_complete, the block_bio class (block_bio_backmerge,
-> block_bio_frontmerge, block_bio_queue and block_getrq), block_split,
-> block_bio_remap and block_rq_remap as well, so the I/O priority can be
-> followed through the whole block layer.
+
+On Thu, 03 Dec 2026 10:27:43 +0100, Johannes Thumshirn wrote:
+> Now that we have a new format in blktrace, we finally also have a chance
+> of tracing I/O priorities.
 > 
-> Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-> Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-> ---
->   include/trace/events/block.h | 50 +++++++++++++++++++++++++++++-------
->   1 file changed, 41 insertions(+), 9 deletions(-)
+> This series adds tracing of I/O priorities to both blktrace and the
+> block layer's tracepoints.
 > 
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+> Changes to v1:
+> - Remove mentioning of SCSI Command Duration Limits
+> 
+> [...]
 
-Cheers,
+Applied, thanks!
 
-Hannes
+[1/5] blktrace: add ioprio field to struct blk_io_trace2
+      commit: ee86077f8968ad8828c4790041186fa8804f3109
+[2/5] blktrace: pass ioprio to tracing data
+      commit: 73a7d01ca8e11936307cd13e0179b1364bc57d10
+[3/5] blktrace: record I/O priorities if requested
+      commit: daee6e1cf5f311fd69ab80e1c469cbc6309f91ca
+[4/5] blktrace: decode ioprio on ftrace block tracer
+      commit: 9f40b914674384654457c0506a4de4d1809f87db
+[5/5] block: add ioprio to the bio based tracepoints
+      commit: 537338f3ca7edc90776bd6d48cb4b38dc3da7aee
+
+Best regards,
 -- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Jens Axboe
+
+
+
