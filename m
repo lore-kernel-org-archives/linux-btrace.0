@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658023;
-	b=O3KYiKfsdeGisHLLwtENsv2PG6Jz5li44J5eIxAs2wH3crisLuY7AROKHxnxAbDwaDG9
-	 5An34t27X8BQWW9JY0kMyYbctVdS7cs6C8H3tZ86eixJDAAsGWks+hYG1JG18d/K5gsn3
-	 we0o+hlJfRtLs7IkuZMSE4C/wZR5FoFdkwPBWV39GPl8095vu73LbIyU8THdIItHuv0Yx
-	 1kA5VO6doz9HZjEuEGYp+LI5hNB7JWZPo3ApeSuYqLxkzSKsbY9w38sbCPN48knjYk5HV
-	 lpDgcnFoLZvLUPVbeWIt0zigDXsbvwg0B9XdNNnZmhkC678uEAJm3kudAI760S4Pvcw==
+	t=1796665228;
+	b=ecHohRwKHBOK+A/G3SG17O+CsGSjRJgO0lUX1a0K7pQN71KWmvCLvcx7mpJLy9N0S2la
+	 huOcppzxQrKlajD9/j390t2VNzv+HSC9KzN5g6uWTbUBNd+pAZwPczYPxP1E/vwd4Bj2W
+	 cXy9iUOStPriw5GD5U3RJznkR/oRYTMJn6ewQQgXLKvors8uNCoUfKYGvIuchEao9Be9w
+	 DL7/nHW0BDtkuL5XJx7blWjsG3RS0Zm84iE9dFAdOZI4nTpAwbcrAqjFjD+LLScCrMG+U
+	 eNVfPFkPyNxHoXv2t3k+lVi0kWb++n7a5pnwYypFyINrxN36WjUhVsgi3Adk5j20lQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
-	b=f0eiUGiN+TQsY5JWEdisalc44WRLmMchS2WM2kuR7HtTnutNGyYGecPzVy7T1oeUrrgP
-	 ies0KvFh6zwOAB+AmeQ9D7sg87qhwBoD/EMzM2eaFHI7T7oxlhaTWOvVyG50rprsx6Esh
-	 X9fIgKreXvmLClu3TCRiY1mXKvbwxLcCJ/sOCqTocaRlRh3Uo3EZJ7NOzwJvCtD460Q2y
-	 O05nag1mNlCI1oReQrJC3uDshnFU1/RklbRNl8Di/zfCM+Cmjf77EE92wRt/Wt5wKJJCE
-	 rajyTwZIPh3dMOlbObhJHZstIDt1NKkokdSv068Ceiat07wriKaEX6gbH3w3YBzVMBg==
+	bh=YtDjNoXl8Y1/0dbJKqzyyotjlo9g8/VOsSIcYqBUDU4=;
+	b=sr20S5aRVCXFQjFIWolkmIfvY9yZv3TmLo/3rfW+IjjcUf1FzjbAv1v0xmUoHOjPbbP4
+	 m17NJZc0/jBxt2/7CFNTqEW0lekHGGBxdcbaWCKdmLXtn5NsNAM0QLvf8qfi7DWXSTh5+
+	 HjLVc8eg6vgkFOMsgbU5JmiOtGGrfZXCdGSTk6RCVWSFCw9RfwyGkjKCPEVyeFm4Ys2YS
+	 0NzBzU4sMqBhOerqVioM56vyOIeft7YIlHFuDsLk/PKtL8mpVtBWEfLuIoSG/hZB0YwB7
+	 2Wnw1KBSoWwwh2rZgzySELGrdsttZ7o7crwPLv1FUdrqioaClIHQBjG5mxjxRJFrHUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=uY7d6CcB;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tQoa3BKK;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B11606A31D
-	for <linux-btrace@vger.kernel.org>; Mon,  7 Dec 2026 15:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B11606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E03606A32D
+	for <linux-btrace@vger.kernel.org>; Mon,  7 Dec 2026 17:40:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E03606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=uY7d6CcB
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so7220755eec.0
-        for <linux-btrace@vger.kernel.org>; Mon, 07 Dec 2026 07:40:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tQoa3BKK
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1aefd1bf74aso57040c88.1
+        for <linux-btrace@vger.kernel.org>; Mon, 07 Dec 2026 09:40:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796658023; x=1797262823; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796665227; x=1797270027; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
-        b=uY7d6CcBzjMaALooEAHbB0PJfAEkTwvcSRti9LnRiAJg++ayqhFTxaGuDSu4bE43wO
-         mPwviI7Ym21rWKkeYRemEgI/soVU/c1mDMpCZZHWe9bQVfg/awANdErOcRcDBrStJmeF
-         KsWvWHQGW9zd9LBVZ21S7iN7v6FaR9DdOgPj8Ek28KhmrHdLuPZKl9FKfP430FeyExEg
-         s9dGacMjcQOURj3u4PIdU1t+bjsk4LKyytoXr5lIXGDtDeOJ6BIbsfFVWc7vSQHzrbJL
-         afIzPD6ovE9L4O/Hlh7NCJFQK0Q8urX5FzG7tw84PlqS1XxY9U/xlIUQMFQn7Xwc+vgY
-         /Ebg==
+        bh=YtDjNoXl8Y1/0dbJKqzyyotjlo9g8/VOsSIcYqBUDU4=;
+        b=tQoa3BKKYeZ+lEarRfr9zonNWUrMr2cQD9nfFYpkW+u2GPVdR7yoN+xHX0rgkv4KCu
+         NRpO2f5WSI5Pd8yuwyRBgoyviOfLYUGG8y8b0058I8eHvy//Jn2+5RVutximvsohChbu
+         orWRJl1ZphC6i459VbxWSHixzl+r7Ng3goes3q81VjEkiMCg2qVvXM9D9LVI78FkE1wc
+         y0uSbQe9XM85Lh6NJvPlQnaNKJDrZIloDPZOG/iZV6tq604ExMWq+C/ihfAREuAV4+Vm
+         q4KAQcQsxJhwtYrzAG7vQ2HsI8EAyJrhhQ5+y4RwZVIVps9fOZQCmeo78cBx9dw3bMNy
+         yHOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658023; x=1797262823;
+        d=1e100.net; s=20260707; t=1796665227; x=1797270027;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GCB2xQ1oIVrv2mck2llA4c/861IGP2qiqsez90UdrC0=;
-        b=veR3BaN2BgNYyzYBcz9GmnQNDxcnGtiEzCqsotbWIePFTIkOtLNm5At3BFTXA3yBQ/
-         jRjT4RTsQMlZ7MViqitzfyzeT6Xf1smC1yhCKRNcEQHDx7+GQjd0adUap7LbcdPYplwG
-         /rs0CbUgo8VccXmrznmzrsJYgmusp/F6Vdk6tuUqdqfAMUrF8F/XJ/tMRKyexBhzQuAY
-         LPtjz1/lr+68AQvlzwFXrFC7GmIWHE+rYoIFSZoYyRDL9EP431pFFL0Vyfd7mVntZtN7
-         opbGi+e89Vk2lNEWl1o4RqRcDF2KZ2T8RkLO3s/Il7WHRilspeCqkGq0D1E+WMQYm92I
-         SjPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfi2sJIMrkgBqzVh6uYmgggF2QEOr6X2fWzQgKfXfLFc7/+MA7Jjv5ysB7ZR84D6ywqEr2aGnDAfosUeM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfSPIDUn2o5ECqRTPoowxj91T+xgZiRJafCTJvzV78uTPasbP6
-	g7XbUrUNrBIhpHUVf09PJo03qmAjYIjitS82a8ArK/X8PLeozluYUTzrFsH5njxdX5s=
-X-Gm-Gg: AZFdTZdva9b0cIf3m30BJiKZwanPu8bG69g4Hmvr3IstYnbuXgqSMDUA3JwH72pBJWX
-	iLTTEa7eAHSvd/V/bvD7BU3r9CZtLZ37LK8L7e7kU8Pk0HpqHnCIkw0MHfjtcEfQHPB0nV2dbYw
-	1vX/Zg86bEVIdYFZ8WqhKIxZYwviN1DC4zI+Cr9VsILYOsJO5D1WeReOlmxQxnTDO+PVAiA/fZp
-	2HVLaezZ+zr8mJYtIy3flw4+ae90fD757cVMEx8xeeq5HR8FOUYGl47R1tUu4vey/4x5nW57TOl
-	4FT+VSbcUQjjwuFkR2245TjVno7kDEOGK9+4ELTSwvbAzR7DCdipPMzrBHeG3Zzs7FarbEFKs9L
-	SN+8pJWErtndXWcFA74yxwU4KHebaEm3gy7lzBdV2gnChvrXgJyUXRlSqKPhCXUfu5Y+kFD1cFp
-	wG0XzdxPjROa1PlI9uBFY00f6a4nATs5ULkDg4zSjHd0mpVOb0Kjr9obd6IpzYF84r3+Zc8FFsD
-	FlCyV5T81I5Cku9zC2Y/fEnJG/qNXDXbe6ZftCiyByqfyHBqC/eWTg4A03BV7eOsmpPA4g+/D5p
-	nRcfGwW0OEfxu4QO/tGdJcOKk3YxRtFEBIKQyM0rIkCIAcBKAYyLcE3S2bx2rtU4cR1+X8yt76e
-	fAgNzAcAGLJ35G0eQV8IBiy6Mk8C+I42Al1/9z3WYNio6e1OE
-X-Received: by 2002:a05:693c:8858:b0:386:8d2:929b with SMTP id 5a478bee46e88-387521b6515mr11009005eec.23.1796658022400;
-        Mon, 07 Dec 2026 07:40:22 -0800 (PST)
+        bh=YtDjNoXl8Y1/0dbJKqzyyotjlo9g8/VOsSIcYqBUDU4=;
+        b=gBQhG9h4drV7nvI6H3ypWPipP4DJXUBLObMJ6S1G0MCpOUxnJOZDgrV5mXdBPPWBym
+         NSWQoMrVfLN0w02pH3eLrfDO1aD0ZeL5WLedNBPkyrYq3daf+UbU3mAQEO+EP8hY6OCv
+         c8k39Hrd1Y5hxcF/qELjceWQF0IDYYihQhR5o5oGbOCBKt3E+zkBNWuhJl++tuK5Gh2P
+         d/71OcnKxLl3w7qrT2ItrW4B2NNCYBUBH5K8rFWWVg1motp0Q6to3uinrjo4mpnudXrN
+         N0MnRyMz7hMiw299YtOQ24QvoFNKDAUHdT6L/cDBYAIjlnJpNmpnFA1nvh0ieIBlYtgW
+         uFcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGH5VCQHST3tdwfLbuHjf0tmjdoZNMcXT2ytSC0FG3spFI7udC/XhJ2DRdyrWI8xMUKBKpwy/Yq8Ab6IFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0EU/CaBC/eR3u2VxvNYJehEGIBjjc4/EV4sKbgiwrnu4XWfJw
+	jpJgGNEiqW4ByxFw9JNxU7EDdE3AQezR+g1I8Z1d+mMFfbt2fwFjlRiWrN9caw4ItEM=
+X-Gm-Gg: AZFdTZcIBGP9U1yq45fGpFAiFebyr67hR05xZloQ39TBvVnqWNZQmgE9RXh295jGXJA
+	4LP/yk8eEZpZ+HLGIorVuasDuhGJsbidApmv8RyeCULO5qJ/uuYDjdF0lF+D9i5fYozLD/71v6g
+	HJxf2CV97FTAifcHB6SFSnPbFU88Lq1Fg8bdCodnFwevfKOs3siOkxNPBeZo4LL7Fnuj47FmbKT
+	h+N0csi+zRbH5JJbK1bpVEYcPnFI48nm2zELJL2RGalyybWb3T8Ip6vHOvUfhFZbfPESjQXCe6E
+	l59G57oB+M7VE5LMRpOJqPDv7P5Zn/W5lRzHKpgFIcCPJTvUa1+9qEmAKhY3ALX/u9ImnMTuqE7
+	FeTGaU0ljBcRcoqzPVI+Axm79LRPL97jJiob0WkIK1AHs/m3T7UjPJxWpr+367U6oY4snxRhsCt
+	4uKDn/2Mc4yKsc+9uJkFtz0H8hLvajFl411/BOVLubhbWK1X6bYNLKNEU9JRIvtW+MXuB/+h4Yc
+	sgJ/kgU8+b8DWMndL4XzuAbEo4S4fgMAbFpsZP/0cxvId8oP9ngq5yuPKAiC0IDftgBTJh/1c63
+	RVicQW2pzs8BsVxicWotkV0yQeQC0GtgTbexSw34Q0OeiciAva1hDlRoJyXQ8UKyDXSxg5RNGoO
+	lLDCMfNPYvXi9vpDcaNUnP36ElCmXIngHUIsbzLoYkkXAINFs1yJeCzMjPBFdCLmw34AStQ==
+X-Received: by 2002:a05:701b:42d0:20b0:1b5:d170:653e with SMTP id a92af1059eb24-1b5f388981fmr142616c88.20.1796665226638;
+        Mon, 07 Dec 2026 09:40:26 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43188216eec.12.2026.12.07.07.40.20
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm37345252c88.9.2026.12.07.09.40.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:40:21 -0800 (PST)
+        Mon, 07 Dec 2026 09:40:26 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 Cc: linux-block@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>, 
@@ -87,13 +87,12 @@ Cc: linux-block@vger.kernel.org, Damien Le Moal <dlemoal@kernel.org>,
  Shinichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
  Chaitanya Kulkarni <chaitanyak@nvidia.com>, Christoph Hellwig <hch@lst.de>, 
  linux-btrace@vger.kernel.org, Hannes Reinecke <hare@suse.de>, 
- "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
-References: <20261203092748.1960101-1-johannes.thumshirn@wdc.com>
-Subject: Re: [PATCH v2 0/5] blktrace: add support for tracing I/O
- priorities
-Message-Id: <179665802072.95235.989728072606730003.b4-ty@b4>
-Date: Mon, 07 Dec 2026 08:40:20 -0700
+ "Martin K. Petersen" <martin.petersen@oracle.com>
+In-Reply-To: <20261124134602.153239-1-johannes.thumshirn@wdc.com>
+References: <20261124134602.153239-1-johannes.thumshirn@wdc.com>
+Subject: Re: [PATCH blktrace 0/6] blktrace: add IO priorities
+Message-Id: <179666522561.31598.12650301379168225051.b4-ty@b4>
+Date: Mon, 07 Dec 2026 10:40:25 -0700
 X-Mailing-List: linux-btrace@vger.kernel.org
 List-Id: <linux-btrace.vger.kernel.org>
 List-Post: <mailto:linux-btrace@vger.kernel.org>
@@ -108,30 +107,37 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Thu, 03 Dec 2026 10:27:43 +0100, Johannes Thumshirn wrote:
-> Now that we have a new format in blktrace, we finally also have a chance
-> of tracing I/O priorities.
+On Tue, 24 Nov 2026 14:45:55 +0100, Johannes Thumshirn wrote:
+> This is the user space side of
+> https://lore.kernel.org/linux-block/20261124133553.152463-1-johannes.thumshirn@wdc.com/
 > 
-> This series adds tracing of I/O priorities to both blktrace and the
-> block layer's tracepoints.
+> It requests a trace with ioprios from the kernel and blkparse parses and
+> prints them.
 > 
-> Changes to v1:
-> - Remove mentioning of SCSI Command Duration Limits
+> Johannes Thumshirn (6):
+>   blktrace: sync blktrace_api.h with kernel
+>   blktrace: add RWBS for WRITE ZEROES
+>   blktrace: add ioprio to blktrace
+>   blktrace: mask __BLK_TA_IOPRIO when decoding actions
+>   blktrace: add --ioprio option
+>   blkparse: print I/O priorities
 > 
 > [...]
 
 Applied, thanks!
 
-[1/5] blktrace: add ioprio field to struct blk_io_trace2
-      commit: ee86077f8968ad8828c4790041186fa8804f3109
-[2/5] blktrace: pass ioprio to tracing data
-      commit: 73a7d01ca8e11936307cd13e0179b1364bc57d10
-[3/5] blktrace: record I/O priorities if requested
-      commit: daee6e1cf5f311fd69ab80e1c469cbc6309f91ca
-[4/5] blktrace: decode ioprio on ftrace block tracer
-      commit: 9f40b914674384654457c0506a4de4d1809f87db
-[5/5] block: add ioprio to the bio based tracepoints
-      commit: 537338f3ca7edc90776bd6d48cb4b38dc3da7aee
+[1/6] blktrace: sync blktrace_api.h with kernel
+      commit: dadf04683db7d85a0e70cebc565224b61b899138
+[2/6] blktrace: add RWBS for WRITE ZEROES
+      commit: 907015fc71a13c14f5c71558dabea83ebe064d43
+[3/6] blktrace: add ioprio to blktrace
+      commit: 8c4ce1834302f60b99fe23f35bc485a2fa1586fc
+[4/6] blktrace: mask __BLK_TA_IOPRIO when decoding actions
+      commit: 92193b00970a249cf6ce68a2df3722774aee9e6f
+[5/6] blktrace: add --ioprio option
+      commit: aa6acc6a1babcd173f80180b2b7d0d5b272ba258
+[6/6] blkparse: print I/O priorities
+      commit: e11406e56810923666333902b90dbe0eb6f8352f
 
 Best regards,
 -- 
